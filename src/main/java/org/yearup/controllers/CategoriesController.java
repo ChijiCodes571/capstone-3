@@ -74,6 +74,10 @@ public class CategoriesController
     @PreAuthorize("hasRole('ROLE_ADMIN')")
     public ResponseEntity<Category> addCategory(@RequestBody Category category)
     {
+        if (category == null || category.getName() == null || category.getName().isBlank())
+        {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Category name cannot be blank.");
+        }
         // insert the category and return it with status 201 Created
         Category saved = categoryService.create(category);
         return ResponseEntity.status(HttpStatus.CREATED).body(saved);
@@ -85,6 +89,10 @@ public class CategoriesController
     @PreAuthorize("hasRole('ROLE_ADMIN')")
     public Category updateCategory(@PathVariable int id, @RequestBody Category category)
     {
+        if (category == null || category.getName() == null || category.getName().isBlank())
+        {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Category name cannot be blank.");
+        }
         // update the category by id and return the updated category (200 OK)
         if (categoryService.getById(id) == null)
             throw new ResponseStatusException(HttpStatus.NOT_FOUND);
