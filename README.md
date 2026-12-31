@@ -96,6 +96,4 @@ The following were checked:
 - Testing product search and filtering.
 - Checking that product stock updates are saved.
 
-## Notes
 
-- Shopping Cart and Profile features were not completed because they belong to Phase 3, which was not required for this project.
